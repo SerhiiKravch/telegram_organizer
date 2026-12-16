@@ -45,7 +45,7 @@ Add Compose db, async session factory, Alembic and user ownership keys.
 
 ### TO-003 · Gate private onboarding
 
-Open · 4–7 h · Depends on TO-002
+Done · 4–7 h · Depends on TO-002
 
 Wire aiogram polling, durable update processing, allowlist and zone capture.
 
