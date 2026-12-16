@@ -1,0 +1,40 @@
+# Python build artifacts and environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Tests, coverage and static analysis
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and macOS
+.idea/
+.vscode/
+.DS_Store
+
+# Runtime data
+logs/
+*.log
+tmp/
+backups/
+postgres_data/
+
+# Local agent assignments, handoffs and Git worktrees
+/docs/agents/TASK_REGISTRY.md
+/docs/agents/handoffs/*
+!/docs/agents/handoffs/README.md
+/.worktrees/
