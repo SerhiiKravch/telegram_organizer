@@ -27,7 +27,7 @@ Administrative deliverables after M0. See [gate evidence](agents/summaries/miles
 
 ### TO-001 · Bootstrap the package
 
-Open · 3–5 h · Depends on M0.5
+Done · 3–5 h · Depends on M0.5
 
 Create uv metadata, CLI entry, validated settings and ignored local secrets.
 
