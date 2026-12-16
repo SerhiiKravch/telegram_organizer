@@ -54,7 +54,7 @@ Wire aiogram polling, durable update processing, allowlist and zone capture.
 
 ### TO-004 · Establish CI checks
 
-Open · 3–4 h · Depends on TO-001
+Done · 3–4 h · Depends on TO-001
 
 Configure Ruff, mypy, pytest and GitHub Actions with PostgreSQL.
 

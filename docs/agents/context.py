@@ -21,9 +21,15 @@ def read_issues(backlog: str) -> dict:
             status, _, prerequisites = metadata.split(" · ")
             if status not in {"Open", "In progress", "Blocked", "Done"}:
                 raise ValueError(f"Check status for {key}")
-            if not re.fullmatch(r"Depends on (M0\.5|TO-\d{3}(, TO-\d{3})*)", prerequisites):
+            if not re.fullmatch(
+                r"Depends on (M0\.5|TO-\d{3}(, TO-\d{3})*)", prerequisites
+            ):
                 raise ValueError(f"Check dependencies for {key}")
-            issues[key] = (status, prerequisites.removeprefix("Depends on ").split(", "), section.strip())
+            issues[key] = (
+                status,
+                prerequisites.removeprefix("Depends on ").split(", "),
+                section.strip(),
+            )
     return issues
 
 

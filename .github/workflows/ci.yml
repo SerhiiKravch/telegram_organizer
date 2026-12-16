@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: organizer
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: organizer_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U organizer -d organizer_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://organizer:ci_only@127.0.0.1:5432/organizer_test
+      TEST_DATABASE_URL: postgresql+asyncpg://organizer:ci_only@127.0.0.1:5432/organizer_test
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.14"
+
+      - run: uv sync --locked --group dev
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked ruff check .
+      - run: uv run --locked mypy src
+
+      - name: Require one migration head and migrate an empty test database
+        run: |
+          test "$(uv run --locked alembic heads | grep -c '(head)')" -eq 1
+          uv run --locked alembic upgrade head
+          uv run --locked alembic check
+
+      - name: Verify the previous revision upgrades on a separate database
+        env:
+          DATABASE_URL: postgresql+asyncpg://organizer:ci_only@127.0.0.1:5432/postgres
+        run: |
+          previous=$(uv run --locked python -c '
+          from alembic.config import Config
+          from alembic.script import ScriptDirectory
+          script = ScriptDirectory.from_config(Config("alembic.ini"))
+          print(script.get_revision("head").down_revision or "base")')
+          uv run --locked alembic upgrade "$previous"
+          uv run --locked alembic upgrade head
+          uv run --locked alembic check
+
+      - run: uv run --locked pytest -q
