@@ -36,7 +36,7 @@ Create uv metadata, CLI entry, validated settings and ignored local secrets.
 
 ### TO-002 · Create the database baseline
 
-Open · 4–6 h · Depends on TO-001
+Done · 4–6 h · Depends on TO-001
 
 Add Compose db, async session factory, Alembic and user ownership keys.
 
