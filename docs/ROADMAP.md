@@ -1,6 +1,6 @@
 # Delivery roadmap
 
-Planning baseline 2026-12-16 · Discovery complete · Implementation not started
+Planning baseline 2026-12-16 · M1 implemented · Local evidence in the [M1 report](agents/summaries/milestones/M1.md)
 
 Use this file for release order and exit criteria. [Backlog](BACKLOG.md) holds per-issue scope, estimates, technical prerequisites and tests. Phases group deliverables. Tasks can start early when prerequisites permit. All estimates are engineering hours for one developer, including issue-level tests. Exclude provider approvals, idle time, major redesigns and post-launch operations.
 
@@ -43,7 +43,7 @@ The longest prerequisite chain to release using midpoint estimates is TO-001 →
 
 Each gate requires all listed issues to meet the backlog definition of done plus the observable exit condition. Record evidence with the release revision. A failed gate keeps the milestone open.
 
-### M1 · Foundation and private access
+### M1 · Foundation and private access · Local checks passed
 
 Deliver a working private /start on a reproducible stack.
 
