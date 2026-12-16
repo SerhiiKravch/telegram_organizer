@@ -27,7 +27,7 @@ Administrative deliverables after M0. See [gate evidence](agents/summaries/miles
 
 ### TO-001 · Bootstrap the package
 
-Open · 3–5 h · Depends on M0.5
+Done · 3–5 h · Depends on M0.5
 
 Create uv metadata, CLI entry, validated settings and ignored local secrets.
 
@@ -36,7 +36,7 @@ Create uv metadata, CLI entry, validated settings and ignored local secrets.
 
 ### TO-002 · Create the database baseline
 
-Open · 4–6 h · Depends on TO-001
+Done · 4–6 h · Depends on TO-001
 
 Add Compose db, async session factory, Alembic and user ownership keys.
 
@@ -45,7 +45,7 @@ Add Compose db, async session factory, Alembic and user ownership keys.
 
 ### TO-003 · Gate private onboarding
 
-Open · 4–7 h · Depends on TO-002
+Done · 4–7 h · Depends on TO-002
 
 Wire aiogram polling, durable update processing, allowlist and zone capture.
 
@@ -54,7 +54,7 @@ Wire aiogram polling, durable update processing, allowlist and zone capture.
 
 ### TO-004 · Establish CI checks
 
-Open · 3–4 h · Depends on TO-001
+Done · 3–4 h · Depends on TO-001
 
 Configure Ruff, mypy, pytest and GitHub Actions with PostgreSQL.
 
