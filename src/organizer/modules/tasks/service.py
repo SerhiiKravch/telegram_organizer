@@ -293,3 +293,35 @@ async def archive_task(
     _record_mutation(session, owner, key, task.id)
     await session.flush()
     return current
+
+
+async def complete_task(
+    session: AsyncSession,
+    owner_id: UUID,
+    operation_key: str,
+    task_id: UUID,
+    expected_version: int,
+    *,
+    now: datetime | None = None,
+) -> TaskView:
+    """Complete the open occurrence before calendar scheduling exists."""
+    key = _operation_key("complete", operation_key)
+    owner = await _lock_owner(session, owner_id)
+    prior = await _replay(session, owner_id, key, task_id)
+    if prior is not None:
+        return prior
+    current = await _current_task(session, owner_id, task_id, expected_version)
+    occurrence = current.occurrence
+    if occurrence.status not in _OPEN_STATUSES:
+        raise TaskConflictError("Only open tasks can be completed")
+    completed_at = datetime.now(UTC) if now is None else now
+    if completed_at.utcoffset() is None:
+        raise TaskValidationError("completed_at", "must include a time zone")
+
+    occurrence.status = "completed"
+    occurrence.remaining_minutes = 0
+    occurrence.completed_at = completed_at.astimezone(UTC)
+    occurrence.version += 1
+    _record_mutation(session, owner, key, task_id)
+    await session.flush()
+    return current

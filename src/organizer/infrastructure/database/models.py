@@ -1,6 +1,7 @@
 """Database mappings for identity, replay protection and owned tasks."""
 
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import (
@@ -14,6 +15,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -183,3 +185,29 @@ class TaskOccurrence(Base):
     deadline_kind: Mapped[str | None]
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     version: Mapped[int] = mapped_column(BigInteger, server_default=text("0"))
+
+
+class ConversationDraft(Base):
+    __tablename__ = "conversation_drafts"
+    __table_args__ = (
+        CheckConstraint(
+            "flow IN ('create', 'edit', 'archive', 'complete')",
+            name="ck_conversation_drafts_flow",
+        ),
+        CheckConstraint("btrim(step) <> ''", name="ck_conversation_drafts_step"),
+        CheckConstraint(
+            "jsonb_typeof(validated_fields) = 'object'",
+            name="ck_conversation_drafts_fields",
+        ),
+        CheckConstraint("version >= 0", name="ck_conversation_drafts_version"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    id: Mapped[UUID] = mapped_column(
+        unique=True, server_default=text("gen_random_uuid()")
+    )
+    flow: Mapped[str]
+    step: Mapped[str]
+    validated_fields: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    version: Mapped[int] = mapped_column(BigInteger, server_default=text("0"))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

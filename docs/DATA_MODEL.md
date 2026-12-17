@@ -47,7 +47,7 @@ erDiagram
 | notifications | kind, block_id optional, logical_key, due_at, expires_at, next_attempt_at, status, attempts, lease_until, lease_token, dedup_key unique per owner, sent_at, provider_message_id, error_class |
 | scheduled_jobs | kind, local_date, due_at, status, attempts, lease_until, lease_token, next_attempt_at, unique (user_id,kind,local_date) for daily operations |
 | processed_actions | owner, operation_key, result_ref, created_at. Unique (user_id,operation_key). Use user_id as owner column. |
-| conversation_drafts | user_id, flow, step, validated_fields, expires_at. Keep resumable multi-step input only. |
+| conversation_drafts | user_id primary key, unique id, flow, step, validated_fields JSONB object, version nonnegative, expires_at. Keep one resumable multi-step draft per owner. The draft ID and version reject stale keyboard actions. |
 
 Split bounds must satisfy 0 < min ≤ max when enabled. Use half-open [start,end) intervals. Instants are compared in UTC. Recurring availability follows local weekdays. Split overnight windows at local midnight. Follow [time rules](SCHEDULING_ENGINE.md) for DST.
 

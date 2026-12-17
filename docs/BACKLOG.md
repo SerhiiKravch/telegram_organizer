@@ -65,22 +65,22 @@ Configure Ruff, mypy, pytest and GitHub Actions with PostgreSQL.
 
 ### TO-005 · Store tasks and occurrences
 
-Blocked · 5–8 h · Depends on TO-003
+Done · 5–8 h · Depends on TO-003
 
 Add task, category and occurrence migrations, typed commands and owner-scoped CRUD.
 
 - **Accept when** — One save produces one occurrence and deadline and split validation reject invalid combinations.
 - **Verify** — Check duplicate save, invalid bounds and foreign ownership.
-- **Blocker** — Run the complete candidate suite on native PostgreSQL 15. The embedded test database cannot verify the overlapping transactions in the stale-edit regression.
 
 ### TO-006 · Deliver interactive task management
 
-Open · 4–7 h · Depends on TO-005
+Blocked · 4–7 h · Depends on TO-005
 
 Implement /add, /tasks, category selection, edits, archive confirmation and resumable drafts.
 
 - **Accept when** — Cancel preserves saved state and a restart resumes incomplete capture.
 - **Verify** — Replay keyboard, cancel, expiry and archive scenarios.
+- **Blocker** — Candidate implemented and independently reviewed. Run the complete hosted CI suite against native PostgreSQL 15 before marking Done. See [candidate evidence](agents/summaries/tasks/TO-006.md).
 
 ### TO-007 · Parse quick entry
 
